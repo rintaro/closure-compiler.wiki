@@ -49,9 +49,10 @@ According to the specification, this is the "implementation dependent" matter.
 
 > In an implementation dependent manner, obtain the ECMAScript source texts (see clause 10) for zero or more ECMAScript scripts and/or ECMAScript modules. 
 > 
-> http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-objects
+> http://www.ecma-international.org/ecma-262/6.0/#sec-ecmascript-initialization
 
 #### Possible strategies
+
 * Has any import declarations or export declarations.
   * This is the current official strategy.
   * Pros
