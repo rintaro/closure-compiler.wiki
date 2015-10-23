@@ -22,11 +22,12 @@
   // mod.js
   module$mod = {};
   var foo$$module$mod = 12
-  function () {
+  function incr$$module$mod() {
     foo$$module$mod++;
   }
-
   module$mod.foo = foo$$module$mod;
+  module$mod.incr = incr$$module$mod;
+
   // app.js
   console.log(module$mod.foo); // -> 12
   module$mod.incr();
