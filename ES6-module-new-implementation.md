@@ -1,3 +1,7 @@
+### Branch
+
+https://github.com/rintaro/closure-compiler/tree/es6-module-rewrite
+
 ### Phase separation
 
 * Parse
