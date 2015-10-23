@@ -21,27 +21,27 @@
 ### Same semantics as the specification.
 
 * [Source Text Module Records](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
-  → Es6Module class
+  → `Es6Module` class
 * [ImportEntry](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
-  → Es6Module.ImportEntry class
+  → `Es6Module.ImportEntry` class
 * [ExportEntry](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
-  → Es6Module.ExportEntry class
+  → `Es6Module.ExportEntry` class
 * [ParseModule ( sourceText )](http://www.ecma-international.org/ecma-262/6.0/#sec-parsemodule)  
-  → Es6ParseModule class
+  → `Es6ParseModule` class
 * [GetExportedNames( exportStarSet ) Concrete Method](http://www.ecma-international.org/ecma-262/6.0/#sec-getexportednames)  
-  → Es6Module.getExportedNames() method
+  → `Es6Module.getExportedNames()` method
 * [ResolveExport( exportName, resolveSet, exportStarSet ) Concrete Method](http://www.ecma-international.org/ecma-262/6.0/#sec-resolveexport)  
-  → Es6Module.resolveExport(exportName) method
+  → `Es6Module.resolveExport(exportName)` method
 * [ModuleDeclarationInstantiation( ) Concrete Method](http://www.ecma-international.org/ecma-262/6.0/#sec-moduledeclarationinstantiation)  
-  → Es6ModuleRegistry.instantiateAllModules(compiler) method
+  → `Es6ModuleRegistry.instantiateAllModules(compiler)` method
 * [ModuleEvaluation()](http://www.ecma-international.org/ecma-262/6.0/#sec-moduleevaluation)  
-  → Es6ModuleRewrite class
+  → `Es6ModuleRewrite` class
 * [HostResolveImportedModule (referencingModule, specifier )](http://www.ecma-international.org/ecma-262/6.0/#sec-hostresolveimportedmodule)  
-  → Es6ModuleRegistry.resolveImportedModule(module, specifier) method
+  → `Es6ModuleRegistry.resolveImportedModule(module, specifier)` method
 * [GetModuleNamespace( module )](http://www.ecma-international.org/ecma-262/6.0/#sec-getmodulenamespace)  
-  → Es6ModuleRegistry.resolveImportedModule(module) method
+  → `Es6ModuleRegistry.resolveImportedModule(module)` method
 * [Module Namespace Objects](http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-objects)  
-  → Es6Module.Namespace
+  → `Es6Module.Namespace`
 
 ### Distinction between *module* and *script*
 
@@ -70,3 +70,15 @@ According to the specification, this is the "implementation dependent" matter.
     * Easy: No analyzation required.
   * Cons
     * May be too aggressive: Sometimes I want truly application wide global constants.
+
+### Module loader
+
+Not the part of this proposal: Use current implementation as is.
+
+Basically, it's an "implementation defined" matter.
+
+> HostResolveImportedModule is an **implementation defined** abstract operation that provides the concrete Module Record subclass instance that corresponds to the *ModuleSpecifier String, specifier, occurring within the context of the module represented by the Module Record referencingModule*.
+> 
+> http://www.ecma-international.org/ecma-262/6.0/#sec-hostresolveimportedmodule
+
+Specification by WHATWG is in progress: http://whatwg.github.io/loader/#browser-loader-prototype-%40%40resolve
