@@ -31,12 +31,12 @@ class Bar extends Library {}
 /**
  * @return {lib.HelpMe}
  */
-function generateHelper() {
+function createHelper() {
   return new lib.HelpMe();
 }
 
 const obj = new Bar();
-obj.someMethod(generateHelper);
+obj.someMethod(createHelper());
 ```
 
 directly into:
@@ -52,11 +52,11 @@ class Bar$$module$app extends Foo$$module$lib {}
 /**
  * @return {Helper$$module$lib}
  */
-function generateHelper$$module$app() {
+function createHelper$$module$app() {
   return new Helper$$module$lib();
 }
 
 const obj$$module$app = new Bar$$module$app();
-obj$$module$app.someMethod(generateHelper$$module$app);
+obj$$module$app.someMethod(createHelper$$module$app());
 ```
 
