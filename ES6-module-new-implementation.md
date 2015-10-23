@@ -30,7 +30,7 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
     * `@suppress {missingRequire,missingProvide}`.
     * `"use strict"`.
 
-### Same semantics as the specification.
+### Modeled after the semantics in the specification.
 
 * [Source Text Module Records](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
   → `Es6Module` class
