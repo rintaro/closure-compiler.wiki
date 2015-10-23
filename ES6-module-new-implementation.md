@@ -63,7 +63,9 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
 * [HostResolveImportedModule (referencingModule, specifier )](http://www.ecma-international.org/ecma-262/6.0/#sec-hostresolveimportedmodule)  
   → `Es6ModuleRegistry.resolveImportedModule(module, specifier)` method
 * [GetModuleNamespace( module )](http://www.ecma-international.org/ecma-262/6.0/#sec-getmodulenamespace)  
-  → `Es6ModuleRegistry.resolveImportedModule(module)` method
+  → `Es6ModuleRegistry.getModuleNamespace(moduleName)` method  
+  → `Es6ModuleRegistry.getModuleNamespace(module)` method  
+  → `Es6Module.getNamespace()` method
 * [Module Namespace Objects](http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-objects)  
   → `Es6Module.Namespace`
 
