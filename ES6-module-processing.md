@@ -9,7 +9,7 @@ ES6 module import/export bindings should be statically resolved and rewritten.
 
 ## Example
 
-Transpiles
+Rewrite:
 
 ```javascript
 // lib.js
@@ -44,7 +44,12 @@ directly into:
 ```javascript
 // lib.js
 class Helper$$module$lib {}
-class Foo$$module$lib {}
+class Foo$$module$lib {
+  /**
+   * @param {Helper$$module$lib} arg
+   */
+  someMethod(arg) {}
+}
 
 // app.js
 class Bar$$module$app extends Foo$$module$lib {}
