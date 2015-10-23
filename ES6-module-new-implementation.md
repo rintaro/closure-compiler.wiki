@@ -39,6 +39,7 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
     * `const mod = goog.require("mod")`.
     * `@suppress {missingRequire,missingProvide}`.
     * `"use strict"`.
+    * Global `this` → `undefined` see: http://www.ecma-international.org/ecma-262/6.0/#sec-module-environment-records-getthisbinding
 
 ### Modeled after the semantics in the specification.
 
