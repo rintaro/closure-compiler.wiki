@@ -6,7 +6,7 @@
 * Resolve
   * Ensure all imported modules are resolvable.
   * Ensure all imported bindings are resolvable.
-  * Distinct **script** and **module**.
+  * Distinguish **script** and **module**.
   * Declare module dependencies.
 * Rewrite
   * Transform module tree into *concatenatable* form.
@@ -40,3 +40,7 @@
   → Es6ModuleRegistry.resolveImportedModule(module, specifier) method
 * [GetModuleNamespace( module )](http://www.ecma-international.org/ecma-262/6.0/#sec-getmodulenamespace)  
   → Es6ModuleRegistry.resolveImportedModule(module) method
+
+### Distinction between *module* and *script*
+
+TODO: write
