@@ -94,6 +94,25 @@ According to the specification, this is the "implementation dependent" matter.
   * Cons
     * May be too aggressive: Sometimes I want truly application wide global constants.
 
+### Limitations
+
+Since we don't create real namespace objects, we can't process namespace object without `getProp`:
+
+```javascript
+import * as ns from "mod";
+
+for(var prop in ns) {
+  // ...
+}
+```
+
+Above code cannot be transpiled. even:
+
+```
+import * as ns from "mod";
+var mod = ns;
+```
+
 ### Module loader
 
 Not the part of this proposal: Use current implementation as is.
