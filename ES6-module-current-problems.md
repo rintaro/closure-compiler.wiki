@@ -8,7 +8,7 @@
   export var foo = 12;
   export function incr() {
     // exported local bindings are mutable
-    foo++;
+    return foo++;
   }
 
   // app.js
@@ -23,7 +23,7 @@
   module$mod = {};
   var foo$$module$mod = 12
   function incr$$module$mod() {
-    foo$$module$mod++;
+    return foo$$module$mod++;
   }
   module$mod.foo = foo$$module$mod;
   module$mod.incr = incr$$module$mod;
@@ -33,6 +33,16 @@
   module$mod.incr();
   console.log(module$mod.foo); // -> 12 !!
   ```
+
+  Maybe we can transpile this like ([as I implemented in another branch](https://github.com/rintaro/closure-compiler/commit/242f95)):
+
+  ```javascript
+  function incr$$module$mod() {
+    var foo$0;
+    return (foo$0 = foo$$module$mod++, module$mod.foo = foo$$module$mod, foo$0);
+  }
+  ```
+  But what happen if some module re-exports this value? Eg: `export {foo} from "mod"`.
 
 * But imported bindings are immutable.
   > http://www.ecma-international.org/ecma-262/6.0/#sec-moduledeclarationinstantiation
