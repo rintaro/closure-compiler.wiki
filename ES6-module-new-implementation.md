@@ -20,7 +20,7 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
     * `export class Foo() {}` → `class Foo() {}`
 * Resolve
   * Ensure all imported modules are resolvable.
-    * resolve all `ModuleSpeficier`s.
+    * resolve all `ModuleSpecifier`s.
   * Ensure all imported bindings are resolvable.
   * Distinguish **script** and **module**.
   * Declare module dependencies.
