@@ -14,16 +14,26 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
 
 * Parse
   * Collect import/export declarations.
+    * support all syntax in the specification. Including `export * from "moduleSpecifier"`. 
   * Rewrite export declarations into normal declarations. 
+    * `export class Foo() {}` → `class Foo() {}`
 * Resolve
   * Ensure all imported modules are resolvable.
+    * resolve all `ModuleSpeficier`s.
   * Ensure all imported bindings are resolvable.
   * Distinguish **script** and **module**.
   * Declare module dependencies.
+    * `input.addProvide()`, `input.addRequire()`.
 * Rewrite
   * Transform module tree into *concatenatable* form.
+    * `var foo` → `var foo$$moduleName`
   * Rewrite imported binding into original local binding.
-  * Resolve and rewrite module namespace object property query into original local binding.
+    * `importedName` → `localName$$moduleName`
+  * Recursively resolve and rewrite module namespace object property query into original local binding.
+    * `importedNS.anotherNS.yetAnotherNS.Foo`  
+      → `module$anotherModuleName.yetAnotherNS.Foo`  
+      → `module$yetAnotherModuleName.Foo`  
+      → `RealNameOfFoo$$yetAnotherModuleName`
   * Resolve and rewrite JSDoc type nodes as the same manner.
   * Misc rewriting
     * `const mod = goog.require("mod")`.
