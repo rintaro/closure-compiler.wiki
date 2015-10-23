@@ -40,6 +40,8 @@
   → Es6ModuleRegistry.resolveImportedModule(module, specifier) method
 * [GetModuleNamespace( module )](http://www.ecma-international.org/ecma-262/6.0/#sec-getmodulenamespace)  
   → Es6ModuleRegistry.resolveImportedModule(module) method
+* [Module Namespace Objects](http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-objects)  
+  → Es6Module.Namespace
 
 ### Distinction between *module* and *script*
 
