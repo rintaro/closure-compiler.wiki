@@ -45,4 +45,28 @@
 
 ### Distinction between *module* and *script*
 
-TODO: write
+According to the specification, this is the "implementation dependent" matter.
+
+> In an implementation dependent manner, obtain the ECMAScript source texts (see clause 10) for zero or more ECMAScript scripts and/or ECMAScript modules. 
+> 
+> http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-objects
+
+#### Possible strategies
+* Has any import declarations or export declarations.
+  * This is the current official strategy.
+  * Pros
+    * Easy to analyze: Can independently determine per `CompilerInput`.
+  * Cons
+    * Problem: https://github.com/google/closure-compiler/issues/1220
+    * `import "module";` syntax is almost useless.
+* Has any import declarations or export declarations **or imported from other modules**.
+  * **This is what I propose.**
+  * Pros
+    * Supports truly global declarations
+  * Cons
+    * Relatively heavy: Requires inter `CompilerInput`s analyzation. 
+* All inputs are ES6 modules when `--language_in=ES6`
+  * Pros
+    * Easy: No analyzation required.
+  * Cons
+    * May be too aggressive: Sometimes I want truly application wide global constants.
