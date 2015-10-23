@@ -6,6 +6,7 @@ Status: Works. but no tests.
 
 TODO:
  - http://www.ecma-international.org/ecma-262/6.0/#sec-imports-static-semantics-early-errors
+ - http://www.ecma-international.org/ecma-262/6.0/#sec-module-semantics-static-semantics-early-errors
  - Rewrite tests, and test, test...
 
 ### Phase separation
