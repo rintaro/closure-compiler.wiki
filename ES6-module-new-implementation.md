@@ -2,6 +2,12 @@
 
 https://github.com/rintaro/closure-compiler/tree/es6-module-rewrite
 
+Status: Works. but no tests.
+
+TODO:
+ - http://www.ecma-international.org/ecma-262/6.0/#sec-imports-static-semantics-early-errors
+ - Rewrite tests, and test, test...
+
 ### Phase separation
 
 * Parse
