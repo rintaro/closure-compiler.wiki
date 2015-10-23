@@ -10,6 +10,8 @@ TODO:
 
 ### Phase separation
 
+Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compiler/blob/es6-module-rewrite/src/com/google/javascript/jscomp/Compiler.java#L1463):
+
 * Parse
   * Collect import/export declarations.
   * Rewrite export declarations into normal declarations. 
