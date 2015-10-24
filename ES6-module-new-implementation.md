@@ -45,27 +45,27 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
 ### Modeled after the semantics in the specification.
 
 * [Source Text Module Records](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
-  → `Es6Module` class
+  → `Es6Module`
 * [ImportEntry](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
-  → `Es6Module.ImportEntry` class
+  → `Es6Module.ImportEntry`
 * [ExportEntry](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
-  → `Es6Module.ExportEntry` class
+  → `Es6Module.ExportEntry`
 * [ParseModule ( sourceText )](http://www.ecma-international.org/ecma-262/6.0/#sec-parsemodule)  
-  → `Es6ParseModule` class
+  → `Es6ParseModule`
 * [GetExportedNames( exportStarSet ) Concrete Method](http://www.ecma-international.org/ecma-262/6.0/#sec-getexportednames)  
-  → `Es6Module.getExportedNames()` method
+  → `Es6Module#getExportedNames()`
 * [ResolveExport( exportName, resolveSet, exportStarSet ) Concrete Method](http://www.ecma-international.org/ecma-262/6.0/#sec-resolveexport)  
-  → `Es6Module.resolveExport(exportName)` method
+  → `Es6Module#resolveExport(String)`
 * [ModuleDeclarationInstantiation( ) Concrete Method](http://www.ecma-international.org/ecma-262/6.0/#sec-moduledeclarationinstantiation)  
-  → `Es6ModuleRegistry.instantiateAllModules(compiler)` method
+  → `Es6ModuleRegistry#instantiateAllModules(AbstractCompiler)`
 * [ModuleEvaluation()](http://www.ecma-international.org/ecma-262/6.0/#sec-moduleevaluation)  
-  → `Es6ModuleRewrite` class
+  → `Es6ModuleRewrite`
 * [HostResolveImportedModule (referencingModule, specifier )](http://www.ecma-international.org/ecma-262/6.0/#sec-hostresolveimportedmodule)  
-  → `Es6ModuleRegistry.resolveImportedModule(module, specifier)` method
+  → `Es6ModuleRegistry#resolveImportedModule(Es6Module, String)`
 * [GetModuleNamespace( module )](http://www.ecma-international.org/ecma-262/6.0/#sec-getmodulenamespace)  
-  → `Es6ModuleRegistry.getModuleNamespace(moduleName)` method  
-  → `Es6ModuleRegistry.getModuleNamespace(module)` method  
-  → `Es6Module.getNamespace()` method
+  → `Es6ModuleRegistry#getModuleNamespace(String)`  
+  → `Es6ModuleRegistry#getModuleNamespace(Es6Module)`  
+  → `Es6Module#getNamespace()` method
 * [Module Namespace Objects](http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-objects)  
   → `Es6Module.Namespace`
 
