@@ -68,6 +68,9 @@
   ns.foo = 42 // -> should be error.
   ```
 
+  In that kind of meaning, current `ProcessEs6ModulesTest` should fail: 
+  https://github.com/google/closure-compiler/blob/a5c8d3/test/com/google/javascript/jscomp/ProcessEs6ModulesTest.java#L463
+
 * And also *module namespace exotic object* are not extensible.
   > http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-exotic-objects-isextensible
 
