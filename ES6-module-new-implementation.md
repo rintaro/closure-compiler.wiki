@@ -2,10 +2,10 @@
 
 https://github.com/rintaro/closure-compiler/tree/es6-module-rewrite
 
-Status: Works. but no tests.
+Status: Works. Tests passing.
 
 TODO:
- - Rewrite tests, and test, test...
+ - more tests?
 
 ### Phase separation
 
@@ -35,10 +35,15 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
       → `RealNameOfFoo$$yetAnotherModuleName`
   * Resolve and rewrite JSDoc type nodes as the same manner.
   * Misc rewriting
-    * `const mod = goog.require("mod")`.
+    * `const {f,g} = goog.require("some.ns")` → `goog.require("some.ns"); const {f:f$$moduleName, g:g$$moduleName} = some.ns`.
     * `@suppress {missingRequire,missingProvide}`.
-    * `"use strict"`.
     * Global `this` → `undefined` see: http://www.ecma-international.org/ecma-262/6.0/#sec-module-environment-records-getthisbinding
+  * Misc checks
+    * Ensure all exporting local names are exist.
+    * Prohibit assignment to imported name.
+    * Prohibit assignment to module namespace object.
+    * `"use strict"` warning.
+    * Prohibit non `const` `goog.require()`.
 
 ### Modeled after the semantics in the specification.
 
