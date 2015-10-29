@@ -11,19 +11,19 @@ TODO:
 
 Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compiler/blob/es6-module-rewrite/src/com/google/javascript/jscomp/Compiler.java#L1463):
 
-* Parse
+* Parse: `Es6ParseModule`
   * Collect import/export declarations.
     * support all syntax in the specification. Including `export * from "moduleSpecifier"`. 
   * Rewrite export declarations into normal declarations. 
     * `export class Foo() {}` → `class Foo() {}`
-* Resolve
+* Resolve: `Es6ModuleRegistry`
   * Ensure all imported modules are resolvable.
     * resolve all `ModuleSpecifier`s.
   * Ensure all imported bindings are resolvable.
   * Distinguish **script** and **module**.
   * Declare module dependencies.
     * `input.addProvide()`, `input.addRequire()`.
-* Rewrite (moved to "check" compiler phase)
+* Rewrite: `Es6RewriteModule` (moved to "check" compiler phase)
   * Transform module tree into *concatenatable* form.
     * `var foo` → `var foo$$moduleName`
   * Rewrite imported binding into original local binding.
