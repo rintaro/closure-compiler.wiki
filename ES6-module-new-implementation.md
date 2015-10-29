@@ -9,16 +9,12 @@ TODO:
 
 ### Phase separation
 
-Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compiler/blob/es6-module-rewrite/src/com/google/javascript/jscomp/Compiler.java#L1463):
-
 #### Parse
 
 implemented in `Es6ParseModule`.
 
 * Collect import/export declarations.
   * support all syntax in the specification. Including `export * from "moduleSpecifier"`. 
-* Rewrite export declarations into normal declarations. 
-  * `export class Foo() {}` → `class Foo() {}`
 
 #### Resolve
 
@@ -38,6 +34,9 @@ implemented in  `Es6ModuleRegistry`.
 
 implemented in `Es6RewriteModule`.
 
+* Rewrite export declarations into normal declarations. 
+  * `export class Foo() {}` → `class Foo() {}`
+* Remove export/import declarations from the code.
 * Transform module tree into *concatenatable* form.
   * `var foo` → `var foo$$moduleName`
 * Rewrite imported binding into original local binding.
