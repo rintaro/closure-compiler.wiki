@@ -20,10 +20,11 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
   * Ensure all imported modules are resolvable.
     * resolve all `ModuleSpecifier`s.
   * Ensure all imported bindings are resolvable.
+  * Ensure all indirect exports are resolvable.
   * Distinguish **script** and **module**.
   * Declare module dependencies.
     * `input.addProvide()`, `input.addRequire()`.
-* Rewrite: `Es6RewriteModule` (moved to "check" compiler phase)
+* Rewrite: `Es6RewriteModule` **(moved to "check" compiler phase)**
   * Transform module tree into *concatenatable* form.
     * `var foo` → `var foo$$moduleName`
   * Rewrite imported binding into original local binding.
