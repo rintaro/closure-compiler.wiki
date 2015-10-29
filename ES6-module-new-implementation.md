@@ -1,4 +1,4 @@
-### Branch
+## Branch
 
 https://github.com/rintaro/closure-compiler/tree/es6-module-rewrite
 
@@ -7,16 +7,16 @@ Status: Works. Tests passing.
 TODO:
  - more tests..
 
-### Phase separation
+## Phase separation
 
-#### Parse
+### Parse
 
 implemented in `Es6ParseModule`.
 
 * Collect import/export declarations.
   * support all syntax in the specification. Including `export * from "moduleSpecifier"`. 
 
-#### Resolve
+### Resolve
 
 implemented in  `Es6ModuleRegistry`.
 
@@ -28,7 +28,7 @@ implemented in  `Es6ModuleRegistry`.
 * Declare module dependencies.
   * `input.addProvide()`, `input.addRequire()`.
 
-#### Rewrite
+### Rewrite
 
 **moved to "check" compiler phase**
 
@@ -58,7 +58,7 @@ implemented in `Es6RewriteModule`.
   * `"use strict"` warning.
   * Prohibit non `const` `goog.require()`.
 
-### Modeled after the semantics in the specification.
+## Modeled after the semantics in the specification.
 
 * [Source Text Module Records](http://www.ecma-international.org/ecma-262/6.0/#sec-source-text-module-records)  
   → `Es6Module`
@@ -85,7 +85,7 @@ implemented in `Es6RewriteModule`.
 * [Module Namespace Objects](http://www.ecma-international.org/ecma-262/6.0/#sec-module-namespace-objects)  
   → `Es6Module.Namespace`
 
-### Distinction between *module* and *script*
+## Distinction between *module* and *script*
 
 According to the specification, this is the "implementation dependent" matter.
 
@@ -93,7 +93,7 @@ According to the specification, this is the "implementation dependent" matter.
 > 
 > http://www.ecma-international.org/ecma-262/6.0/#sec-ecmascript-initialization
 
-#### Possible strategies
+### Possible strategies
 
 * Has any import declarations or export declarations.
   * This is the current official strategy.
@@ -114,7 +114,7 @@ According to the specification, this is the "implementation dependent" matter.
   * Cons
     * May be too aggressive: Sometimes I want truly application wide global constants.
 
-### Limitations
+## Limitations
 
 Since we don't create real namespace objects, we can't process namespace object without `getProp`:
 
@@ -133,7 +133,7 @@ import * as ns from "mod";
 var mod = ns;
 ```
 
-### Module loader
+## Module loader
 
 Not the part of this proposal: Use current implementation as is.
 
