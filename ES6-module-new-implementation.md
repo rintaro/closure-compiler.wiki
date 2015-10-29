@@ -5,7 +5,7 @@ https://github.com/rintaro/closure-compiler/tree/es6-module-rewrite
 Status: Works. Tests passing.
 
 TODO:
- - more tests?
+ - more tests..
 
 ### Phase separation
 
@@ -23,7 +23,7 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
   * Distinguish **script** and **module**.
   * Declare module dependencies.
     * `input.addProvide()`, `input.addRequire()`.
-* Rewrite
+* Rewrite (moved to "check" compiler phase)
   * Transform module tree into *concatenatable* form.
     * `var foo` → `var foo$$moduleName`
   * Rewrite imported binding into original local binding.
@@ -34,7 +34,7 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
       → `module$yetAnotherModuleName.Foo`  
       → `RealNameOfFoo$$yetAnotherModuleName`
   * Resolve and rewrite JSDoc type nodes as the same manner.
-  * Misc rewriting
+  * Misc rewriting and checks.
     * `const {f,g} = goog.require("some.ns")` → `goog.require("some.ns"); const {f:f$$moduleName, g:g$$moduleName} = some.ns`.
     * `@suppress {missingRequire,missingProvide}`.
     * Global `this` → `undefined` see: http://www.ecma-international.org/ecma-262/6.0/#sec-module-environment-records-getthisbinding
@@ -62,7 +62,7 @@ Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compi
 * [ModuleDeclarationInstantiation( ) Concrete Method](http://www.ecma-international.org/ecma-262/6.0/#sec-moduledeclarationinstantiation)  
   → `Es6ModuleRegistry#instantiateAllModules(AbstractCompiler)`
 * [ModuleEvaluation()](http://www.ecma-international.org/ecma-262/6.0/#sec-moduleevaluation)  
-  → `Es6ModuleRewrite`
+  → `Es6RewriteModule`
 * [HostResolveImportedModule (referencingModule, specifier )](http://www.ecma-international.org/ecma-262/6.0/#sec-hostresolveimportedmodule)  
   → `Es6ModuleRegistry#resolveImportedModule(Es6Module, String)`
 * [GetModuleNamespace( module )](http://www.ecma-international.org/ecma-262/6.0/#sec-getmodulenamespace)  
