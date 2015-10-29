@@ -11,40 +11,53 @@ TODO:
 
 Inside [`Compiler.processEs6Modules()`](https://github.com/rintaro/closure-compiler/blob/es6-module-rewrite/src/com/google/javascript/jscomp/Compiler.java#L1463):
 
-* Parse: `Es6ParseModule`
-  * Collect import/export declarations.
-    * support all syntax in the specification. Including `export * from "moduleSpecifier"`. 
-  * Rewrite export declarations into normal declarations. 
-    * `export class Foo() {}` → `class Foo() {}`
-* Resolve: `Es6ModuleRegistry`
-  * Ensure all imported modules are resolvable.
-    * resolve all `ModuleSpecifier`s.
-  * Ensure all imported bindings are resolvable.
-  * Ensure all indirect exports are resolvable.
-  * Distinguish **script** and **module**.
-  * Declare module dependencies.
-    * `input.addProvide()`, `input.addRequire()`.
-* Rewrite: `Es6RewriteModule` **(moved to "check" compiler phase)**
-  * Transform module tree into *concatenatable* form.
-    * `var foo` → `var foo$$moduleName`
-  * Rewrite imported binding into original local binding.
-    * `importedName` → `localName$$moduleName`
-  * Recursively resolve and rewrite module namespace object property query into original local binding.
-    * `importedNS.anotherNS.yetAnotherNS.Foo`  
-      → `module$anotherModuleName.yetAnotherNS.Foo`  
-      → `module$yetAnotherModuleName.Foo`  
-      → `RealNameOfFoo$$yetAnotherModuleName`
-  * Resolve and rewrite JSDoc type nodes as the same manner.
-  * Misc rewriting and checks.
-    * `const {f,g} = goog.require("some.ns")` → `goog.require("some.ns"); const {f:f$$moduleName, g:g$$moduleName} = some.ns`.
-    * `@suppress {missingRequire,missingProvide}`.
-    * Global `this` → `undefined` see: http://www.ecma-international.org/ecma-262/6.0/#sec-module-environment-records-getthisbinding
-  * Misc checks
-    * Ensure all exporting local names are exist.
-    * Prohibit assignment to imported name.
-    * Prohibit assignment to module namespace object.
-    * `"use strict"` warning.
-    * Prohibit non `const` `goog.require()`.
+#### Parse
+
+implemented in `Es6ParseModule`.
+
+* Collect import/export declarations.
+  * support all syntax in the specification. Including `export * from "moduleSpecifier"`. 
+* Rewrite export declarations into normal declarations. 
+  * `export class Foo() {}` → `class Foo() {}`
+
+#### Resolve
+
+implemented in  `Es6ModuleRegistry`.
+
+* Ensure all imported modules are resolvable.
+  * resolve all `ModuleSpecifier`s.
+* Ensure all imported bindings are resolvable.
+* Ensure all indirect exports are resolvable.
+* Distinguish **script** and **module**.
+* Declare module dependencies.
+  * `input.addProvide()`, `input.addRequire()`.
+
+#### Rewrite
+
+**moved to "check" compiler phase**
+
+implemented in `Es6RewriteModule`.
+
+* Transform module tree into *concatenatable* form.
+  * `var foo` → `var foo$$moduleName`
+* Rewrite imported binding into original local binding.
+  * `importedName` → `localName$$moduleName`
+* Recursively resolve and rewrite module namespace object property query into original local binding.
+  * `importedNS.anotherNS.yetAnotherNS.Foo`  
+    → `module$anotherModuleName.yetAnotherNS.Foo`  
+    → `module$yetAnotherModuleName.Foo`  
+    → `RealNameOfFoo$$yetAnotherModuleName`
+* Resolve and rewrite JSDoc type nodes as the same manner.
+* Misc rewriting and checks.
+  * `const {f,g} = goog.require("some.ns")` → `goog.require("some.ns"); const {f:f$$moduleName, g:g$$moduleName} = some.ns`.
+  * `@suppress {missingRequire,missingProvide}`.
+  * Global `this` → `undefined` see: http://www.ecma-international.org/ecma-262/6.0/#sec-module-environment-records-getthisbinding
+* Misc checks
+  * Ensure all exporting local names are exist.
+  * Prohibit assignment to imported name.
+  * Prohibit assignment to module namespace object.
+  * `"use strict"` warning.
+  * Prohibit non `const` `goog.require()`.
 
 ### Modeled after the semantics in the specification.
 
