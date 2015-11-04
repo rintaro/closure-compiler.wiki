@@ -91,7 +91,7 @@ export * from "mod";
 
 > https://github.com/google/closure-compiler/blob/a5c8d3/src/com/google/javascript/jscomp/ProcessEs6Modules.java#L228
 
-Current "file by file" approach cannot assume the names in imported module. we should have so to say "exported name registry".
+Current "file by file" approach cannot assume the names in imported module (ie. `"mod"`). We should have, so to say, exported name registry.
 
 ## Several issues in current `ProcessEs6Modules` implementation.
 
