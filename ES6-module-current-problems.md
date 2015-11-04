@@ -203,7 +203,7 @@ app.js:2: ERROR - Bad type annotation. Unknown type module$mod2.A
 1 error(s), 0 warning(s)
 ```
 
-Since re-exporting names are not declared as `@const`, `InlineAlias` doesn't works for this case:
+Since re-exporting names are not declared as `@const`, `InlineAlias` doesn't work for this case:
 
 ```javascript
 // mod1.js
