@@ -9,8 +9,8 @@ export {A as B}
 
 // app.js
 import {B} from "mod"
-/** @type {C} */
-var obj = new C()
+/** @type {B} */
+var obj = new B()
 ```
 result:
 ```
@@ -98,7 +98,7 @@ app.js: ERROR - Bad type annotation. Unknown type module$mod.A
 1 error(s), 0 warning(s)
 ```
 
-The reason is the same as above, but the fix would be more *costy*. We have to look into scope and determine it's class or not.
+The reason is the same as above, but the fix would be more *costy*. We have to look into the scope so that we can determine it's class, typedef or others.
 
 ### exporting enums
 
@@ -169,10 +169,12 @@ var NUM$$module$mod1;
 module$mod1.NUM
 
 // mod2.js
-goog.provide("module$mod2")
-module$mod2.NUM = module$mod1.NUM; // typedef doesn't support alias!!!
+goog.provide("module$mod2");
+goog.require("module$mod1");
+module$mod2.NUM = module$mod1.NUM; // typedef doesn't support alias. :(
 
 // app.js
+goog.require("module$mod2");
 /** @type {module$mod2.NUM} */
 var a$$module$app = "str";
 ```
@@ -213,10 +215,12 @@ class A$$module$mod1 {};
 module$mod1.A = A;
 
 // mod2.js
-goog.provide("module$mod2")
+goog.provide("module$mod2");
+goog.require("modile$mod1");
 module$mod2.A = module$mod1.A; // typedef doesn't support alias!!!
 
 // app.js
+goog.require("modile$mod2");
 /** @type {module$mod2.A} */
 var obj$$module$app = new module$mod2.A();
 ```
@@ -243,7 +247,7 @@ var obj$$module$app = new module$mod2.A();
   Current implementation transpiles this into:
   ```javascript
   // mod.js
-  module$mod = {};
+  goog.provide("module$mod");
   var foo$$module$mod = 12
   function incr$$module$mod() {
     return foo$$module$mod++;
