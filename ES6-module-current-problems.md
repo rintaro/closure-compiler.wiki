@@ -93,7 +93,7 @@ export * from "mod";
 
 Current "file by file" approach cannot assume the names in imported module. we should have so to say "exported name registry".
 
-## Several bugs in `ProcessEs6Modules`.
+## Several issues in current `ProcessEs6Modules` implementation.
 
 ### Renaming to wrong name in type annotations
 
