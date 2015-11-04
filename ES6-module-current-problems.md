@@ -83,61 +83,235 @@
   ns.newName = 42 // -> should be error.
   ```
 
-### Hard to support "Wildcard export".
+## Hard to support "Wildcard export".
+
+```javascript
+export * from "mod";
+```
 
 > https://github.com/google/closure-compiler/blob/a5c8d3/src/com/google/javascript/jscomp/ProcessEs6Modules.java#L228
 
-### Type check/inference difficulty
+Current "file by file" approach cannot assume the names in imported module. we should have so to say "exported name registry".
 
-Consider:
+## Several bugs in `ProcessEs6Modules`.
+
+### Renaming to wrong name in type annotations
 
 ```javascript
-// mod/const.js
-
-/** @typedef {number} */
-var NumberType;
-
-/** @enum {number} */
-var MyEnum = {
-  FOO: 0,
-  BAR: 1,
-}
-
-export {NumberType, MyEnum};
-```
-
-// mod/index.js
-```javascript
-import {NumberType, MyEnum} from "./const";
-
-/**
- * @return {NumberType}
- */
-export function getNumber {
-  return number
-}
-
-/**
- * @param {NumberType} arg1
- * @param {MyEnum} args2
- */
-export function foo(arg1, arg2) {
-  // ...
-}
-
-import * as const from "./const";
-export {const}
-```
+// mod.js
+class A {}
+export {A as B}
 
 // app.js
-```javascript
-import * as mod from "mod/index";
+import {B} from "mod"
+/** @type {C} */
+var obj = new C()
+```
+result:
+```
+$ java -jar build/compiler.jar --jscomp_error "*"  --language_in=ECMASCRIPT6 --language_out=ES5  mod.js app.js
+app.js:3: ERROR - Bad type annotation. Unknown type B$$module$mod
+/** @type {B} */
+           ^
 
-/**
- * @param {mod.const.MyEnum} arg
- */
-function use(arg) {
-  mod.foo(arg, mod.getNumber());
-}
-use(mod.const.MyEnum.FOO);
+1 error(s), 0 warning(s)
+```
+[this line](https://github.com/google/closure-compiler/blob/maven-release-v20151015/src/com/google/javascript/jscomp/ProcessEs6Modules.java#L525
+) should be:
+```diff
+             if (pair.originalName.isEmpty()) {
+               typeNode.setString(pair.module + rest);
+             } else {
+-              typeNode.setString(baseName + "$$" + pair.module + rest);
++              typeNode.setString(pair.module + '.' + pair.originalName + rest);
+             }
+           }
+           typeNode.putProp(Node.ORIGINALNAME_PROP, name);
+```
+
+### Inheriting default exported class
+
+```javascript
+// mod.js
+export default class A {}
+
+// app.js
+import A from "mod"
+class B extends A {}
+```
+
+result:
+
+```
+$ java -jar build/compiler.jar --jscomp_error "*"  --language_in=ECMASCRIPT6 --language_out=ES5  mod.js app.js
+app.js: ERROR - Bad type annotation. Unknown type module$mod.default
+
+1 error(s), 0 warning(s)
+```
+
+This is because `mod.js` is transpiled as:
+
+```
+goog.provide("module$mod");
+class A$$module$mod {}
+
+// without @const annotation.
+module$mod.default = A$$module$mod; 
+```
+
+quickfix would be:
+
+```diff
+@@ -211,6 +211,7 @@ public final class ProcessEs6Modules extends AbstractPostOrderCallback {
+         name = NodeUtil.getFunctionName(child);
+       } else if (child.isClass()) {
+         name = NodeUtil.getClassName(child);
++        classes.add("default");
+       }
+ 
+       if (name != null) {
+```
+
+### Inheriting specifier exported class
+
+```javascript
+// mod.js
+class A {}
+export {A}
+
+// app.js
+import {A} from "mod"
+class B extends A {}
+```
+
+result:
+
+```
+$ java -jar build/compiler.jar --jscomp_error "*"  --language_in=ECMASCRIPT6 --language_out=ES5  mod.js app.js
+app.js: ERROR - Bad type annotation. Unknown type module$mod.A
+
+1 error(s), 0 warning(s)
+```
+
+The reason is the same as above, but the fix would be more *costy*. We have to look into scope and determine it's class or not.
+
+### exporting enums
+
+```javascript
+// mod.js
+/** @enum {number} */
+export var X = { A: 0, B: 1 }
+
+// app.js
+import {X} from "mod";
+/** @type {X} */
+var x = X.A;
+```
+
+result:
+
+```
+$ java -jar build/compiler.jar --jscomp_error "*" --language_in=ECMASCRIPT6 --language_out=ES5  mod.js  app.js
+app.js:2: ERROR - Bad type annotation. Unknown type module$mod.X
+/** @type {X} */
+           ^
+
+1 error(s), 0 warning(s)
+```
+
+Simply, not supported yet?
+https://github.com/google/closure-compiler/blob/maven-release-v20151015/src/com/google/javascript/jscomp/ProcessEs6Modules.java#L282
+
+## Type inference difficulty when "re-exporting"
+
+### re-exporting typedefs
+
+Even after "Renaming to wrong name in type annotations" has fixed.
+
+```javascript
+//mod1.js
+/** @typedef {number} */
+export var NUM;
+
+// mod2.js
+export {NUM} from "mod1";
+
+// app.js
+import {NUM} from "mod2";
+/** @type {NUM} */
+var a = "str";
+```
+
+result:
+
+```
+$ java -jar build/compiler.jar --jscomp_error "*" --jscomp_off "extraRequire" --language_in=ECMASCRIPT6 --language_out=ES5  mod1.js mod2.js app.js
+app.js:2: ERROR - Bad type annotation. Unknown type module$mod2.NUM
+/** @type {NUM} */
+           ^
+
+1 error(s), 0 warning(s)
+```
+
+This is because `typedef` is aliased two times:
+
+```javascript
+// mod1.js
+goog.provide("module$mod1")
+/** @typedef {number} */
+var NUM$$module$mod1;
+/** @typedef {NUM$$module$mod1} */
+module$mod1.NUM
+
+// mod2.js
+goog.provide("module$mod2")
+module$mod2.NUM = module$mod1.NUM; // typedef doesn't support alias!!!
+
+// app.js
+/** @type {module$mod2.NUM} */
+var a$$module$app = "str";
+```
+
+### re-exporting classes.
+
+```javascript
+// mod1.js
+export class A {}
+
+// mod2.js
+export {A} from "mod1"
+
+// app.js
+import {A} from "mod2";
+/** @type {A} */
+var obj = new A();
+```
+
+result:
+
+```
+$ java -jar build/compiler.jar --jscomp_error "*" --jscomp_off "extraRequire" --language_in=ECMASCRIPT6 --language_out=ES5  mod1.js mod2.js app.js
+app.js:2: ERROR - Bad type annotation. Unknown type module$mod2.A
+/** @type {A} */
+           ^
+
+1 error(s), 0 warning(s)
+```
+
+Since re-exporting names are not declared as `@const`, `InlineAlias` doesn't works for this case:
+
+```javascript
+// mod1.js
+goog.provide("module$mod1")
+class A$$module$mod1 {};
+/** @const */
+module$mod1.A = A;
+
+// mod2.js
+goog.provide("module$mod2")
+module$mod2.A = module$mod1.A; // typedef doesn't support alias!!!
+
+// app.js
+/** @type {module$mod2.A} */
+var obj$$module$app = new module$mod2.A();
 ```
