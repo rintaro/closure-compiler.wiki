@@ -226,7 +226,7 @@ https://github.com/google/closure-compiler/blob/maven-release-v20151015/src/com/
 
 ### re-exporting typedefs
 
-Even after "Renaming to wrong name in type annotations" has fixed.
+Even after ["Renaming to wrong name in type annotations"](#renaming-to-wrong-name-in-type-annotations) has fixed.
 
 ```javascript
 //mod1.js
