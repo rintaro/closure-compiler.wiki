@@ -217,7 +217,7 @@ module$mod1.A = A;
 // mod2.js
 goog.provide("module$mod2");
 goog.require("modile$mod1");
-module$mod2.A = module$mod1.A; // typedef doesn't support alias!!!
+module$mod2.A = module$mod1.A; // without @const
 
 // app.js
 goog.require("modile$mod2");
